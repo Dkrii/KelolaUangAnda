@@ -87,28 +87,36 @@
         <!-- Perbarui Kata Sandi -->
         <x-card>
             <div class="border-b border-neutral-200/80 pb-4 mb-6">
-                <h2 class="text-base font-semibold text-neutral-900">Perbarui Kata Sandi</h2>
-                <p class="mt-1 text-xs text-neutral-500">Pastikan akun menggunakan kata sandi yang panjang dan aman.</p>
+                <h2 class="text-base font-semibold text-neutral-900">
+                    {{ $user->password ? 'Perbarui Kata Sandi' : 'Buat Kata Sandi' }}
+                </h2>
+                <p class="mt-1 text-xs text-neutral-500">
+                    {{ $user->password
+                        ? 'Pastikan akun menggunakan kata sandi yang panjang dan aman.'
+                        : 'Akun ini masuk dengan Google. Buat kata sandi agar bisa masuk tanpa Google.' }}
+                </p>
             </div>
 
             <form method="POST" action="{{ route('password.update') }}" class="space-y-5 max-w-xl">
                 @csrf
                 @method('PUT')
 
-                <div>
-                    <x-label for="current_password" value="Kata Sandi Saat Ini" />
-                    <x-input
-                        id="current_password"
-                        type="password"
-                        name="current_password"
-                        required
-                        autocomplete="current-password"
-                        :error="$errors->has('current_password')"
-                        placeholder="••••••••"
-                        class="mt-1"
-                    />
-                    <x-input-error :messages="$errors->get('current_password')" />
-                </div>
+                @if ($user->password)
+                    <div>
+                        <x-label for="current_password" value="Kata Sandi Saat Ini" />
+                        <x-input
+                            id="current_password"
+                            type="password"
+                            name="current_password"
+                            required
+                            autocomplete="current-password"
+                            :error="$errors->has('current_password')"
+                            placeholder="�?��?��?��?��?��?��?��?�"
+                            class="mt-1"
+                        />
+                        <x-input-error :messages="$errors->get('current_password')" />
+                    </div>
+                @endif
 
                 <div>
                     <x-label for="password" value="Kata Sandi Baru" />
@@ -142,7 +150,7 @@
 
                 <div class="pt-2">
                     <x-button type="submit">
-                        Ganti Kata Sandi
+                        {{ $user->password ? 'Ganti Kata Sandi' : 'Buat Kata Sandi' }}
                     </x-button>
                 </div>
             </form>

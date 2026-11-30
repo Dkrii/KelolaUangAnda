@@ -8,7 +8,7 @@
             <!-- Total Saldo -->
             <x-stat-card
                 title="Total Saldo"
-                :value="'Rp ' . number_format((float) $summary['balance'], 0, ',', '.')"
+                :value="\App\Support\Money::format($summary['balance'])"
                 variant="emerald"
                 subtext="Seluruh dompet aktif"
             >
@@ -22,7 +22,7 @@
             <!-- Pemasukan -->
             <x-stat-card
                 title="Pemasukan Bulan Ini"
-                :value="'Rp ' . number_format((float) $summary['income'], 0, ',', '.')"
+                :value="\App\Support\Money::format($summary['income'])"
                 variant="emerald"
                 subtext="Total transaksi masuk"
             >
@@ -36,7 +36,7 @@
             <!-- Pengeluaran -->
             <x-stat-card
                 title="Pengeluaran Bulan Ini"
-                :value="'Rp ' . number_format((float) $summary['expense'], 0, ',', '.')"
+                :value="\App\Support\Money::format($summary['expense'])"
                 variant="rose"
                 subtext="Total transaksi keluar"
             >
@@ -50,7 +50,7 @@
             <!-- Sisa Anggaran -->
             <x-stat-card
                 title="Sisa Anggaran"
-                :value="'Rp ' . number_format((float) $summary['remainingBudget'], 0, ',', '.')"
+                :value="\App\Support\Money::format($summary['remainingBudget'])"
                 variant="indigo"
                 subtext="Batas pengeluaran tersisa"
             >

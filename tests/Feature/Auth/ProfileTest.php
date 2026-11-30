@@ -83,6 +83,34 @@ class ProfileTest extends TestCase
         $this->assertTrue(Hash::check('new-password123', $user->fresh()->password));
     }
 
+    public function test_google_only_user_can_create_password_without_current_password(): void
+    {
+        $user = User::factory()->create([
+            'password' => null,
+        ]);
+
+        $response = $this->actingAs($user)->put('/password', [
+            'password' => 'new-password123',
+            'password_confirmation' => 'new-password123',
+        ]);
+
+        $response->assertSessionHasNoErrors();
+        $this->assertTrue(Hash::check('new-password123', $user->fresh()->password));
+    }
+
+    public function test_google_only_user_password_form_does_not_ask_for_current_password(): void
+    {
+        $user = User::factory()->create([
+            'password' => null,
+        ]);
+
+        $response = $this->actingAs($user)->get('/profile');
+
+        $response->assertStatus(200);
+        $response->assertSee('Buat Kata Sandi');
+        $response->assertDontSee('Kata Sandi Saat Ini');
+    }
+
     public function test_password_cannot_be_updated_with_wrong_current_password(): void
     {
         $user = User::factory()->create([

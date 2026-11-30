@@ -18,6 +18,8 @@ export default defineConfig({
     ],
     server: {
         watch: {
+            usePolling: true,
+            interval: 500,
             ignored: ['**/storage/framework/views/**'],
         },
     },
